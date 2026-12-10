@@ -3,9 +3,9 @@
 Situs profil resmi **PT Ratu Bumi Sejahtera** — penyedia jasa keamanan,
 kebersihan, dan parkir untuk perkantoran dan kawasan komersial.
 
-- **Live:** https://rbsguard.github.io/
+- **Live:** https://ratubumisejahtera.pages.dev/
 - **Stack:** HTML/CSS/JS statis murni (tanpa build tool, tanpa database)
-- **Hosting:** GitHub Pages — biaya Rp0, SSL otomatis
+- **Hosting:** Cloudflare Pages (kode sumber tetap di repo GitHub ini) — biaya Rp0, SSL otomatis
 
 ## Data perusahaan di situs
 
@@ -46,7 +46,20 @@ python -m http.server 8000
 
 ## Deploy
 
-Push ke branch `main` pada repo ini — GitHub Pages menyajikan dari root repo.
+Repo ini adalah sumber kode; hostingnya Cloudflare Pages (terhubung Git):
+
+1. Di Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git**,
+   hubungkan repo `rbsguard/rbsguard.github.io`.
+2. Nama project: `ratubumisejahtera` (menghasilkan alamat
+   `https://ratubumisejahtera.pages.dev`).
+3. Production branch: `main`. Build command: kosongkan. Build output
+   directory: `/` (root repo, situs statis tanpa build).
+4. Push ke `main` berikutnya akan otomatis ter-deploy.
+
+Alamat lama `rbsguard.github.io` dialihkan ke alamat baru memakai branch
+`pengalih-alamat` (isi repo: halaman pengalihan). Setelah situs di
+Cloudflare terkonfirmasi live, ubah sumber GitHub Pages di
+**Settings → Pages** ke branch tersebut.
 
 ## Mengubah nomor WhatsApp / kontak
 
