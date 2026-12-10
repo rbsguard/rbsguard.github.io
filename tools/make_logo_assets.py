@@ -1,8 +1,9 @@
-"""Buat turunan logo PT Ratu Bumi Sejahtera dari file existing di repo.
+"""Buat turunan logo PT Ratu Bumi Sejahtera dari file asli perusahaan.
 
-Sumber : assets/3-removebg-preview.png (500x500, RGBA, artwork putih transparan)
+Sumber : assets/logo/logo-sumber.png (1000x1000, RGB latar putih — file
+         'Logo/1.png' dari pemilik, 10 Des 2026). Latar putih diubah menjadi
+         transparan berdasarkan kegelapan piksel, lalu diwarnai ulang.
 Output:
-  assets/logo/logo-original.png      salinan sumber
   assets/logo/logo-teal.png          logo lengkap, warna teal logo
   assets/logo/logo-putih.png         logo lengkap, warna putih (latar gelap)
   assets/logo/logo-icon-teal.png     ikon mahkota+globe saja (teal)
@@ -17,26 +18,43 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "assets" / "3-removebg-preview.png"
+SRC = ROOT / "assets" / "logo" / "logo-sumber.png"
 OUT = ROOT / "assets" / "logo"
 OUT.mkdir(parents=True, exist_ok=True)
 
-TEAL = (10, 68, 86)       # #0A4456, warna logo (provisional, dari artwork terkirim)
+TEAL = (5, 59, 80)        # #053B50, disampling dari file logo asli
 TEAL_DARK = (6, 46, 59)   # #062E3B
 GOLD = (185, 151, 91)     # #B9975B aksen
 WHITE = (255, 255, 255)
 
-# Crop ikon: hanya mahkota + globe (tanpa teks melengkung & garis droplet), dari kanvas 500x500.
-# Wilayah teks melengkung berada di bawah/di sisi bawah droplet.
-ICON_BOX = (170, 110, 330, 355)
-# Komponen piksel hanya dipertahankan bila bbox-nya di dalam jendela ini (absolut, kanvas 500x500).
-ICON_KEEP = (180, 125, 320, 360)
-ALPHA_THRESHOLD = 160
+# Crop ikon: hanya mahkota + globe (tanpa teks melengkung & garis droplet),
+# dari kanvas 1000x1000 sumber.
+ICON_BOX = (340, 220, 660, 710)
+# Komponen piksel hanya dipertahankan bila bbox-nya di dalam jendela ini (absolut).
+ICON_KEEP = (360, 250, 640, 720)
+ALPHA_THRESHOLD = 128
+
+
+def ink_alpha(img: Image.Image) -> Image.Image:
+    """Ubah latar putih menjadi transparan: alpha = 255 - nilai RGB minimum.
+    Hasilnya artwork putih di atas transparan (dipakai untuk analisis & ikon)."""
+    src = img.convert("RGB")
+    out = Image.new("RGBA", src.size, (0, 0, 0, 0))
+    px = src.load()
+    op = out.load()
+    w, h = src.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b = px[x, y]
+            a = 255 - min(r, g, b)
+            if a >= 16:
+                op[x, y] = (255, 255, 255, a)
+    return out
 
 
 def tint(img: Image.Image, rgb) -> Image.Image:
     """Ganti warna artwork dengan rgb. Alpha di-binerkan (threshold) untuk
-    membersihkan artefak tepi hasil remove-background pada file sumber."""
+    membersihkan tepi hasil konversi latar."""
     out = Image.new("RGBA", img.size, (0, 0, 0, 0))
     px = img.convert("RGBA").load()
     op = out.load()
@@ -89,7 +107,7 @@ def clean_icon(img: Image.Image) -> Image.Image:
     return out
 
 
-def trim(img: Image.Image, pad: int = 6) -> Image.Image:
+def trim(img: Image.Image, pad: int = 12) -> Image.Image:
     bbox = img.getchannel("A").getbbox()
     if not bbox:
         return img
@@ -100,17 +118,17 @@ def trim(img: Image.Image, pad: int = 6) -> Image.Image:
 
 
 def main() -> None:
-    src = Image.open(SRC).convert("RGBA")
-    src.save(OUT / "logo-original.png")
+    src_rgb = Image.open(SRC).convert("RGB")
+    ink = ink_alpha(src_rgb)
 
-    teal_full = trim(tint(src, TEAL))
-    white_full = trim(tint(src, WHITE))
+    teal_full = trim(tint(ink, TEAL))
+    white_full = trim(tint(ink, WHITE))
     teal_full.save(OUT / "logo-teal.png")
     white_full.save(OUT / "logo-putih.png")
 
-    icon_clean = clean_icon(src.crop(ICON_BOX))
-    icon_teal = trim(tint(icon_clean, TEAL), pad=4)
-    icon_white = trim(tint(icon_clean, WHITE), pad=4)
+    icon_clean = clean_icon(ink.crop(ICON_BOX))
+    icon_teal = trim(tint(icon_clean, TEAL), pad=8)
+    icon_white = trim(tint(icon_clean, WHITE), pad=8)
     icon_teal.save(OUT / "logo-icon-teal.png")
     icon_white.save(OUT / "logo-icon-putih.png")
 
@@ -123,7 +141,6 @@ def main() -> None:
         icon.thumbnail((int(size * 0.78), int(size * 0.78)))
         tile.alpha_composite(icon, ((size - icon.size[0]) // 2, (size - icon.size[1]) // 2))
         tile.save(ROOT / "assets" / name)
-    # favicon.ico multi-ukuran
     fav = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     d = ImageDraw.Draw(fav)
     d.rounded_rectangle([0, 0, 63, 63], radius=13, fill=TEAL_DARK + (255,))

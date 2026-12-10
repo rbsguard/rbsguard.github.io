@@ -1,7 +1,7 @@
 /* PT Ratu Bumi Sejahtera — stylesheet utama
-   Palet: teal dari logo (#0A4456) + aksen emas (#B9975B), netral bersih. */
+   Palet: teal dari logo (#053B50, disampling dari file logo asli) + aksen emas (#B9975B), netral bersih. */
 :root {
-  --teal: #0a4456;
+  --teal: #053b50;
   --teal-dark: #062e3b;
   --teal-soft: #e7efef;
   --gold: #b9975b;
@@ -248,7 +248,6 @@ h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.25; color: var(--teal-d
 figure.illus { margin: 0; }
 figure.illus img { border-radius: var(--radius); box-shadow: var(--shadow-lg); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 figure.illus img.img-cleaning { object-position: 50% 30%; }
-figure.illus figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; font-style: italic; }
 
 /* Misi list */
 .misi-list { list-style: none; counter-reset: misi; }

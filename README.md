@@ -29,9 +29,9 @@ kontak.html                 Kontak, peta, formulir WhatsApp, FAQ
 css/styles.css              Seluruh gaya (palet teal logo + aksen emas)
 js/scripts.js               Menu mobile, tahun otomatis, animasi, formulir WA
 assets/logo/                Turunan logo (teal, putih, ikon, favicon, og-image)
-assets/img/                 Foto ilustrasi layanan (Pexels)
+assets/img/                 Foto ilustrasi AI layanan dengan logo ditimpa
 tools/make_logo_assets.py   Regenerasi turunan logo: python tools/make_logo_assets.py
-tools/fetch_photos.py       Unduh ulang foto ilustrasi terpilih dari Pexels
+tools/apply_photos.py       Pasang foto baru + timpa logo: python tools/apply_photos.py <folder-foto>
 ```
 
 Dokumen legalitas **sengaja tidak ditampilkan** di situs; dokumen dapat
@@ -56,19 +56,14 @@ Cari dan ganti teks `6285697214864`, `+62 856-9721-4864`, dan
 
 ## Catatan foto
 
-Foto pada situs adalah **ilustrasi** dari Pexels (lisensi Pexels — gratis
-dipakai), bukan foto personel/klien perusahaan:
-
-- `hero.jpg` — Pexels photo 40431415
-- `security.jpg` — Pexels photo 430208
-- `cleaning.jpg` — Pexels photo 38767972
-- `parking.jpg` — Pexels photo 5231181
-- `gedung.jpg` — Pexels photo 11576307
-
-Disarankan bertahap mengganti dengan foto asli petugas dan kegiatan
-perusahaan. Jangan menyajikan foto ilustrasi sebagai portofolio.
+Foto pada situs adalah **ilustrasi hasil AI** yang dibuat khusus untuk
+perusahaan (tanpa logo di dalam gambar; logo RBS ditimpa secara digital di
+sudut kanan bawah sebagai watermark branding). Foto-foto ini adalah
+ilustrasi suasana layanan, bukan dokumentasi personel/klien asli — jangan
+disajikan sebagai portofolio. Disarankan bertahap mengganti dengan foto
+asli petugas dan kegiatan perusahaan.
 
 ## Lisensi
 
 Kode dan teks situs dilisensikan MIT (lihat `LICENSE`), kecuali logo
-(merek PT Ratu Bumi Sejahtera) dan foto Pexels (lisensi masing-masing).
+(merek PT Ratu Bumi Sejahtera) dan foto ilustrasi (milik perusahaan).
