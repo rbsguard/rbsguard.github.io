@@ -28,10 +28,11 @@ GOLD = (185, 151, 91)     # #B9975B aksen
 WHITE = (255, 255, 255)
 
 # Crop ikon: hanya mahkota + globe (tanpa teks melengkung & garis droplet),
-# dari kanvas 1000x1000 sumber.
-ICON_BOX = (340, 220, 660, 710)
+# dari kanvas 1000x1000 sumber. Globe berakhir di y=724; teks melengkung
+# teratas mulai y=737 — jendela crop/keep ini ditempatkan di antaranya.
+ICON_BOX = (340, 220, 660, 740)
 # Komponen piksel hanya dipertahankan bila bbox-nya di dalam jendela ini (absolut).
-ICON_KEEP = (360, 250, 640, 720)
+ICON_KEEP = (360, 250, 640, 735)
 ALPHA_THRESHOLD = 128
 
 
